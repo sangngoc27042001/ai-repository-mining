@@ -1,0 +1,77 @@
+============================================================
+RQ1: Does publication venue predict repository health?
+============================================================
+
+Total repositories analysed: 309
+Venue groups: ['CVPR', 'ECCV', 'ICCV', 'ICLR', 'ICML', 'NEURIPS', 'Others']
+
+------------------------------------------------------------
+STEP 1 — Descriptive statistics per venue group
+------------------------------------------------------------
+
+Metric: closure_rate
+  CVPR        n=  95  median=0.531  mean=0.553  std=0.226
+  ECCV        n=  25  median=0.667  mean=0.622  std=0.229
+  ICCV        n=  48  median=0.563  mean=0.546  std=0.223
+  ICLR        n=  48  median=0.600  mean=0.590  std=0.240
+  ICML        n=  19  median=0.462  mean=0.474  std=0.184
+  NEURIPS     n=  38  median=0.500  mean=0.501  std=0.211
+  Others      n=  36  median=0.614  mean=0.636  std=0.227
+
+Metric: labeling_rate
+  CVPR        n=  95  median=0.000  mean=0.023  std=0.129
+  ECCV        n=  25  median=0.000  mean=0.038  std=0.178
+  ICCV        n=  48  median=0.000  mean=0.016  std=0.082
+  ICLR        n=  48  median=0.000  mean=0.073  std=0.201
+  ICML        n=  19  median=0.000  mean=0.034  std=0.149
+  NEURIPS     n=  38  median=0.000  mean=0.017  std=0.045
+  Others      n=  36  median=0.000  mean=0.040  std=0.156
+
+Metric: contributor_count
+  CVPR        n=  95  median=2.000  mean=21.989  std=79.878
+  ECCV        n=  25  median=2.000  mean=2.440  std=2.311
+  ICCV        n=  48  median=1.000  mean=7.271  std=33.841
+  ICLR        n=  48  median=2.000  mean=17.021  std=62.406
+  ICML        n=  19  median=2.000  mean=4.368  std=8.368
+  NEURIPS     n=  38  median=2.000  mean=3.000  std=3.111
+  Others      n=  36  median=2.000  mean=7.111  std=21.543
+
+------------------------------------------------------------
+STEP 2 — Kruskal-Wallis test (are any groups different?)
+------------------------------------------------------------
+  This test checks if at least one venue group has a different
+  distribution of health metrics. p < 0.05 means yes.
+
+  closure_rate: H=12.749, p=0.0472  → SIGNIFICANT ✓
+  labeling_rate: H=9.398, p=0.1524  → not significant
+  contributor_count: H=9.868, p=0.1303  → not significant
+
+------------------------------------------------------------
+STEP 3 — Dunn's post-hoc test (which pairs differ?)
+------------------------------------------------------------
+  When Kruskal-Wallis is significant, Dunn's test tells us
+  WHICH specific pairs of venues differ. p-values are
+  Bonferroni-corrected for multiple comparisons.
+
+
+  closure_rate — pairwise p-values:
+         CVPR      ECCV  ICCV  ICLR      ICML   NEURIPS    Others
+CVPR      1.0  1.000000   1.0   1.0  1.000000  1.000000  1.000000
+ECCV      1.0  1.000000   1.0   1.0  0.516804  0.686060  1.000000
+ICCV      1.0  1.000000   1.0   1.0  1.000000  1.000000  1.000000
+ICLR      1.0  1.000000   1.0   1.0  1.000000  1.000000  1.000000
+ICML      1.0  0.516804   1.0   1.0  1.000000  1.000000  0.212778
+NEURIPS   1.0  0.686060   1.0   1.0  1.000000  1.000000  0.220401
+Others    1.0  1.000000   1.0   1.0  0.212778  0.220401  1.000000
+
+  labeling_rate: Kruskal-Wallis not significant — skipping post-hoc.
+
+  contributor_count: Kruskal-Wallis not significant — skipping post-hoc.
+
+============================================================
+SUMMARY
+============================================================
+  closure_rate: YES — publication venue is associated with
+    different levels of closure_rate (p=0.0472).
+  labeling_rate: NO — no significant difference across venues (p=0.1524).
+  contributor_count: NO — no significant difference across venues (p=0.1303).

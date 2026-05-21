@@ -1,0 +1,91 @@
+============================================================
+RQ3: Does framework choice predict community engagement?
+============================================================
+
+Total repositories analysed: 576
+Framework groups: ['None/Other', 'PyTorch', 'TensorFlow']
+
+  NOTE: Engagement metrics (forks, watchers) are heavily skewed
+  (a few famous repos have millions of stars). We use log-transformed
+  values for statistical tests to reduce this skew.
+
+------------------------------------------------------------
+STEP 1 — Descriptive statistics per framework group
+------------------------------------------------------------
+
+  Number of Forks (raw values):
+    None/Other    n= 169  median=7.0  mean=42.3  max=750
+    PyTorch       n= 263  median=12.0  mean=95.7  max=8116
+    TensorFlow    n= 144  median=15.0  mean=321.4  max=11160
+
+  Number of Watchers (raw values):
+    None/Other    n= 169  median=5.0  mean=11.0  max=101
+    PyTorch       n= 263  median=6.0  mean=13.5  max=466
+    TensorFlow    n= 144  median=6.0  mean=36.8  max=711
+
+  Contributor Count (raw values):
+    None/Other    n= 169  median=1.0  mean=5.3  max=234
+    PyTorch       n= 263  median=1.0  mean=4.7  max=360
+    TensorFlow    n= 144  median=1.0  mean=14.6  max=391
+
+------------------------------------------------------------
+STEP 2 — Kruskal-Wallis test on log-transformed values
+------------------------------------------------------------
+  We test whether the three framework groups have different
+  engagement levels. We use log-transformed values because
+  the raw data is heavily skewed.
+  p < 0.05 means at least one group is different.
+
+  log(Forks + 1): H=10.334, p=0.0057  → SIGNIFICANT ✓
+  log(Watchers + 1): H=6.983, p=0.0305  → SIGNIFICANT ✓
+  log(Contributors + 1): H=1.784, p=0.4099  → not significant
+
+------------------------------------------------------------
+STEP 3 — Dunn's post-hoc test (which pairs differ?)
+------------------------------------------------------------
+  When the Kruskal-Wallis test is significant, Dunn's test
+  tells us which specific framework pairs are different.
+  p-values are Bonferroni-corrected.
+
+
+  log(Forks + 1) — pairwise p-values:
+            None/Other   PyTorch  TensorFlow
+None/Other    1.000000  0.096235    0.004619
+PyTorch       0.096235  1.000000    0.461336
+TensorFlow    0.004619  0.461336    1.000000
+
+  log(Watchers + 1) — pairwise p-values:
+            None/Other   PyTorch  TensorFlow
+None/Other     1.00000  1.000000    0.068220
+PyTorch        1.00000  1.000000    0.045758
+TensorFlow     0.06822  0.045758    1.000000
+
+  log(Contributors + 1): Kruskal-Wallis not significant — skipping post-hoc.
+
+------------------------------------------------------------
+STEP 4 — Multivariate regression (controlling for year and venue)
+------------------------------------------------------------
+  To check that the framework effect is not just explained by
+  the year of publication or venue, we run a simple OLS regression
+  that includes Year_Paper and conference dummies as controls.
+  We look at the coefficient on the framework dummy variables.
+
+
+  Target: log(Forks + 1)
+  R² = 0.0788  (how much variance is explained by the model)
+  Coefficient for Year_Paper: -0.1943
+  Coefficient for venue_enc: -0.1174
+  Coefficient for framework_enc: 0.4745
+
+  Interpretation: A positive coefficient for 'framework_enc' means
+  that framework choice has an additional positive association with forks
+  even after controlling for year and venue.
+
+============================================================
+SUMMARY
+============================================================
+  Number of Forks: YES — framework choice is significantly associated
+    with different engagement levels (p=0.0057).
+  Number of Watchers: YES — framework choice is significantly associated
+    with different engagement levels (p=0.0305).
+  Contributor Count: NO — no significant difference across frameworks (p=0.4099).

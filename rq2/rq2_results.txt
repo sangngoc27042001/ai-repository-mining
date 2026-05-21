@@ -1,0 +1,75 @@
+============================================================
+RQ2: Does paper publication year predict issue management quality?
+============================================================
+
+Total repositories analysed: 309
+Years covered: 2014 – 2022
+
+------------------------------------------------------------
+STEP 1 — Yearly averages for each health metric
+------------------------------------------------------------
+  We look at how the average health metric changes year by year.
+  This gives us a first impression of any trend.
+
+
+  Closure Rate:
+    2014: median=0.518  (n=4)
+    2015: median=0.420  (n=8)
+    2016: median=0.538  (n=16)
+    2017: median=0.500  (n=47)
+    2018: median=0.500  (n=56)
+    2019: median=0.556  (n=53)
+    2020: median=0.634  (n=50)
+    2021: median=0.615  (n=44)
+    2022: median=0.600  (n=31)
+
+  Labeling Rate:
+    2014: median=0.000  (n=4)
+    2015: median=0.000  (n=8)
+    2016: median=0.000  (n=16)
+    2017: median=0.000  (n=47)
+    2018: median=0.000  (n=56)
+    2019: median=0.000  (n=53)
+    2020: median=0.000  (n=50)
+    2021: median=0.000  (n=44)
+    2022: median=0.000  (n=31)
+
+  Median Time-to-Close (days):
+    2014: median=5.195  (n=4)
+    2015: median=4.901  (n=8)
+    2016: median=4.288  (n=16)
+    2017: median=7.311  (n=47)
+    2018: median=6.052  (n=56)
+    2019: median=4.009  (n=52)
+    2020: median=5.913  (n=48)
+    2021: median=4.739  (n=40)
+    2022: median=5.493  (n=31)
+
+------------------------------------------------------------
+STEP 2 — Spearman correlation (year vs. each metric)
+------------------------------------------------------------
+  Spearman correlation measures whether there is a consistent
+  upward or downward trend. A value near +1 means the metric
+  grows with year; near -1 means it shrinks; near 0 means no trend.
+  p < 0.05 means the trend is statistically significant.
+
+
+  Closure Rate:
+    Spearman r = 0.137, p = 0.0159
+    → As year increases, Closure Rate tends to increases. (SIGNIFICANT ✓)
+
+  Labeling Rate:
+    Spearman r = 0.095, p = 0.0960
+    → As year increases, Labeling Rate tends to increases. (not significant)
+
+  Median Time-to-Close (days):
+    Spearman r = -0.004, p = 0.9413
+    → As year increases, Median Time-to-Close (days) tends to decreases. (not significant)
+
+============================================================
+SUMMARY
+============================================================
+  Closure Rate: YES — there is a significant temporal trend.
+    Issue management improves over time (r=0.137, p=0.0159).
+  Labeling Rate: NO — no significant temporal trend detected (p=0.0960).
+  Median Time-to-Close (days): NO — no significant temporal trend detected (p=0.9413).
